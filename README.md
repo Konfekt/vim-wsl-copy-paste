@@ -4,15 +4,17 @@ This Vim plug-in adds mappings in `WSL` (Windows Subsystem for Linux) to write a
 
 - to copy (yank) to the Windows clipboard by
 
-    - `cy` (followed by a text object), `cY` (yank from cursor to end of line) and `cyy` (yank the whole line) in normal mode
+    - `cy` (followed by a motion or text object), `cY` (yank from cursor to end of line) and `cyy` (yank the whole line) in normal mode
     - `Y` in visual mode
 
 - to paste from the Windows clipboard by
 
-    - `cp` and `cP` (copy to the line before or after the cursor line) in normal mode
+    - `cp` and `cP` (paste after or before the cursor, optionally with a count) in normal mode
     - `P` in visual mode
 
-Relies on [vim-repeat](https://github.com/tpope/vim-repeat) for repeatability by the `.` command.
+Relies on the optional [vim-repeat](https://github.com/tpope/vim-repeat) for repeatability of `cp` and `cP` by the `.` command.
+
+The plug-in is only active in `WSL`, that is, if `$WSLENV` is set, and needs `clip.exe` to copy and `pwsh.exe` or `powershell.exe` to paste. It uses the register `9` as a scratch register.
 
 # Related
 
